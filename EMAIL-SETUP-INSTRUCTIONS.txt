@@ -1,34 +1,3 @@
-KOUNT KUSTOM WEBSITE EMAIL ENQUIRY SETUP
-========================================
+LEGACY PHP EMAIL SETUP — NOT USED BY THE CURRENT CLOUDFLARE PAGES FORMS
 
-The ELV Solutions page and Contact page now contain enquiry forms that support multiple attachments. They submit to send-enquiry.php. For privacy and security, SMTP credentials are kept on the server and are never placed in browser JavaScript.
-
-IMPORTANT: Email sending will NOT work until the SMTP setup below is completed on the live hosting account.
-
-1. Upload the website files to the website document root (normally public_html), preserving the folder structure.
-2. Install PHP dependencies in that same folder using Composer:
-      composer install --no-dev --optimize-autoloader
-   This installs PHPMailer into vendor/.
-3. Copy mail-config.sample.php to mail-config.php.
-4. Edit mail-config.php and enter the SMTP hostname, port, encryption type, mailbox username and mailbox password from the hosting provider's email settings. The sample currently names sunneetjain@kountkustom.com as the sending and receiving mailbox; confirm this is the mailbox you want to use.
-5. Keep mail-config.php private. Prefer placing it outside the public web root and update the include path in send-enquiry.php if your hosting layout allows. At minimum, ensure PHP executes it and it is not downloadable as plain text.
-6. Confirm PHP upload limits allow at least 15 MB total POST data (post_max_size) and 8 MB per file (upload_max_filesize). The form itself permits up to 5 files, 8 MB each, 15 MB combined.
-7. Submit a test enquiry from both ELV Solutions and Contact pages. Check inbox, spam and attachment delivery. Confirm the reply-to address is the visitor's email.
-
-SMTP DETAILS:
-- Do not guess the SMTP host. Verify it in Hostinger hPanel > Emails > Manage > Configuration details (or with your actual email provider).
-- Use the exact SMTP hostname, port and encryption shown there. The sample values are common Hostinger defaults but must be verified for the mailbox/domain.
-- Use the mailbox password, not the website/admin password.
-
-ATTACHMENT TYPES ACCEPTED:
-PDF, DOC, DOCX, XLS, XLSX, CSV, JPG, JPEG, PNG, WEBP, DWG, DXF.
-
-LIMITS:
-Maximum 5 attachments; 8 MB per file; 15 MB combined. The hosting PHP limits must be set accordingly.
-
-SECURITY NOTES:
-- Never put SMTP passwords in HTML or JavaScript.
-- Keep PHP updated and use HTTPS.
-- The handler validates file extensions, MIME types and sizes, and uses a hidden honeypot field.
-- Do not allow executable files or ask customers to upload passwords/access credentials.
-- Configure SPF, DKIM and DMARC for the sending domain to improve delivery.
+Both website forms now submit to /api/send-enquiry using the Cloudflare Pages Function in functions/api/send-enquiry.js. Follow CLOUDFLARE-ENQUIRY-SETUP.txt instead. Do not configure PHP/Composer for the current form workflow.

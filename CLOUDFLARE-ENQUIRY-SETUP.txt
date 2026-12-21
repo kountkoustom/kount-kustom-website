@@ -1,0 +1,54 @@
+KOUNT KUSTOM — CLOUDFLARE PAGES ENQUIRY SETUP
+================================================
+
+The website forms now submit to the Cloudflare Pages Function:
+  POST /api/send-enquiry
+
+The function is:
+  functions/api/send-enquiry.js
+
+It accepts multipart form submissions, validates fields and up to 5 attachments
+(8 MB each, 15 MB combined), and sends the enquiry to the configured recipient
+through the Resend email API. No SMTP password or Resend API key is stored in
+HTML or JavaScript.
+
+CLOUDFLARE SETUP
+----------------
+1. Keep the project deployed as a Cloudflare Pages project connected to GitHub.
+2. Ensure the `functions` folder is at the repository root, alongside the HTML
+   files (not inside a public/build-output subfolder).
+3. Push the updated files to the connected GitHub production branch. Cloudflare
+   Pages Functions are deployed with the project build; dashboard Direct Upload
+   is not the correct deployment path for Functions.
+4. Create or sign in to a Resend account at https://resend.com.
+5. In Resend, add and verify the sending domain `kountkustom.com`.
+   Resend will provide DNS records (DKIM/SPF and any other records it requires).
+   Add those records in Cloudflare DNS without deleting or changing existing
+   website records or MX records used by your current mailbox.
+6. After the sending domain is verified, choose a sender such as:
+      Kount Kustom Website <website@kountkustom.com>
+   The sender must belong to the verified domain.
+7. In Cloudflare Dashboard > Workers & Pages > your Pages project >
+   Settings > Variables and Secrets, add these for Production:
+      RESEND_API_KEY = (your Resend API key; mark as Secret)
+      MAIL_FROM = Kount Kustom Website <website@kountkustom.com>
+      MAIL_TO = suneetjaiin@gmail.com
+   Add the same values to Preview only if you want preview deployments to send
+   real emails. Prefer not to enable real sending from previews.
+8. Save and redeploy the Pages project so the Function receives the variables.
+9. Test both Contact and ELV Enquiry forms with a small PDF and image attachment.
+   Confirm the message, attachments, sender, reply-to and spam-folder delivery.
+
+IMPORTANT
+---------
+- The destination inbox is suneetjaiin@gmail.com.
+- The website's public contact email remains suneetjaiin@gmail.com.
+- Resend is the email delivery service; Cloudflare Pages Function is the backend.
+- Do not paste the API key into chat, HTML, GitHub files or screenshots.
+- Do not delete existing Cloudflare DNS records or MX records. Add only the
+  exact records Resend asks for and verify that existing mailbox delivery stays
+  intact.
+- The legacy send-enquiry.php file is retained in this package but both forms
+  no longer call it. It is not used by Cloudflare Pages.
+- If you use a different Resend sender address, update MAIL_FROM in Cloudflare
+  Variables and Secrets only.
