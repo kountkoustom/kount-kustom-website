@@ -25,3 +25,25 @@
 
 /* Business vertical switcher */
 .portal-switch{background:#edf3fa;border-bottom:1px solid #dfe6ef}.portal-switch-inner{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:46px}.portal-label{font-size:9px;font-weight:900;letter-spacing:1.3px;color:#64748b}.portal-links{display:flex;gap:8px}.portal-link{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:20px;font-size:10px;font-weight:900;color:#17365c;border:1px solid #cbd7e5;background:#fff}.portal-link:hover{background:#082d72;color:#fff}.portal-dot{width:7px;height:7px;border-radius:50%;background:#d9a51c}.portal-elv .portal-dot{background:#0d8b9a}@media(max-width:560px){.portal-switch-inner{align-items:flex-start;flex-direction:column;padding:10px 0}.portal-links{width:100%;flex-wrap:wrap}.portal-link{flex:1;justify-content:center}}
+
+
+/* Kount Kustom Preventive Security portal watermark: subtle Edge Box brand image */
+body.preventive-watermark::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:999;
+  pointer-events:none;
+  background-image:url("assets/security-vaastu-edge-box-original.webp");
+  background-repeat:no-repeat;
+  background-position:center center;
+  background-size:min(54vw, 620px) auto;
+  opacity:.13;
+}
+@media(max-width:760px){
+  body.preventive-watermark::after{
+    background-size:min(78vw, 420px) auto;
+    background-position:center 56%;
+    opacity:.10;
+  }
+}
