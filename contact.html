@@ -8,11 +8,21 @@
 </head>
 <body>
 <header class="site-header"><div class="container nav-wrap">
-<a class="brand" href="index.html"><span class="kk-logo-embedded" role="img" aria-label="Kount Kustom logo"></span><span><strong>KOUNT KUSTOM</strong><small>Preventive Security | Security Architecture | ELV Consultancy</small></span></a>
+<a class="brand" href="index.html"><img src="assets/kount-kustom-logo.png" alt="Kount Kustom logo"><span><strong>KOUNT KUSTOM</strong><small>Preventive Security | Security Architecture | ELV Consultancy</small></span></a>
 <button class="menu-toggle" aria-label="Open menu">☰</button>
 <nav class="main-nav">
-<a href="index.html">Home</a><a href="preventive-security.html">Preventive Security</a><a href="solutions.html">Solutions</a><a href="edge-box.html">EDGE Box</a><a href="security-audit.html">Security Audit</a><a href="industries.html">Industries</a><a href="system-integrators.html">System Integrators</a><a href="case-studies.html">Case Studies</a><a href="knowledge-centre.html">Knowledge Centre</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+<a href="index.html">Home</a><a href="preventive-security.html">Preventive Security</a><a href="solutions.html">Security Solutions</a><a href="elv-solutions.html">ELV Solutions</a><a href="edge-box.html">EDGE Box</a><a href="security-audit.html">Security Audit</a><a href="industries.html">Industries</a><a href="system-integrators.html">System Integrators</a><a href="case-studies.html">Case Studies</a><a href="knowledge-centre.html">Knowledge Centre</a><a href="about.html">About</a><a href="contact.html">Contact</a>
 </nav><a class="btn btn-gold nav-cta" href="#contact-form">Contact Us</a></div></header>
+<div class="portal-switch" aria-label="Switch business verticals">
+  <div class="container portal-switch-inner">
+    <span class="portal-label">EXPLORE KOUNT KUSTOM</span>
+    <div class="portal-links">
+      <a class="portal-link portal-security" href="preventive-home.html"><span class="portal-dot"></span> Preventive Security</a>
+      <a class="portal-link portal-elv" href="elv-solutions.html"><span class="portal-dot"></span> ELV Solutions</a>
+    </div>
+  </div>
+</div>
+
 <main>
 <section class="page-hero"><div class="container page-hero-grid"><div>
 <div class="eyebrow">CONTACT KOUNT KUSTOM</div><h1>Let's talk <span>Preventive Security.</span></h1>
@@ -30,7 +40,7 @@
 <section class="section section-soft"><div class="container two-col"><div>
 <div class="eyebrow">KOUNT KUSTOM</div><h2>Contact details should be <span>easy to manage.</span></h2>
 <p>Phone, email, WhatsApp, office details and social links will be managed from the Kount Kustom Admin Dashboard after the Supabase connection is completed.</p>
-<div class="contact-list"><div><b>Phone</b><span id="site-phone">+91 9509015669</span></div><div><b>Email</b><span id="site-email">kustomkounts@gmail.com</span></div><div><b>Office</b><span id="site-address">B-268, Ashiana Bageecha, Bhiwadi, Rajasthan - 301019</span></div><div><b>Website</b><span id="site-url">kountkustom.com</span></div></div>
+<div class="contact-list"><div><b>Phone</b><span id="site-phone">+91 9509015669</span></div><div><b>Email</b><span id="site-email">sunneetjain@kountkustom.com</span></div><div><b>Office</b><span id="site-address">B-268, Ashiana Bageecha, Bhiwadi, Rajasthan - 301019</span></div><div><b>Website</b><span id="site-url">kountkustom.com</span></div></div>
 </div><div class="compare-card"><h3>Connect with Kount Kustom</h3><div class="social-grid"><a href="#" aria-label="Facebook">Facebook</a><a href="#" aria-label="LinkedIn">LinkedIn</a><a href="#" aria-label="YouTube">YouTube</a><a href="#" aria-label="Instagram">Instagram</a><a href="#" aria-label="WhatsApp">WhatsApp</a><a href="#" aria-label="Google Maps">Google Maps</a></div><div class="compare-foot">Social URLs and contact details will be editable from Admin → Website Settings.</div></div>
 </div></section>
 
@@ -40,15 +50,19 @@
 </div></section>
 
 <section id="contact-form" class="section section-soft"><div class="container"><div class="section-heading centered"><div class="eyebrow">SEND AN ENQUIRY</div><h2>Tell us about your <span>requirement.</span></h2><p>This prototype form will be connected to the Kount Kustom lead database before public deployment.</p></div>
-<form class="audit-form lead-form">
+<form class="audit-form" action="send-enquiry.php" method="post" enctype="multipart/form-data">
+<input type="hidden" name="form_source" value="Kount Kustom Contact Page">
+<div style="position:absolute;left:-10000px" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
 <div><label>Name *</label><input name="name" required placeholder="Your name"></div><div><label>Company</label><input name="company" placeholder="Company / organisation"></div>
 <div><label>Mobile *</label><input name="mobile" required placeholder="+91"></div><div><label>Email</label><input name="email" type="email" placeholder="name@company.com"></div>
 <div><label>City</label><input name="city" placeholder="City"></div><div><label>Interest</label><select name="lead_type"><option>Preventive Security Audit</option><option>Security Vaastu EDGE Box</option><option>Preventive Security Architecture</option><option>CCTV / AI</option><option>Fire & Life Safety</option><option>Access Control</option><option>System Integrator Partnership</option><option>Other</option></select></div>
 <div class="full"><label>Requirement</label><textarea name="requirement" rows="5" placeholder="Tell us about your requirement"></textarea></div>
-<div class="full"><button class="btn btn-gold" type="submit">Send Enquiry →</button></div>
+<div class="full"><label>Attach BOQ, drawings, specifications or photographs</label><input type="file" name="attachments[]" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.csv,.jpg,.jpeg,.png,.webp,.dwg,.dxf"><small>Up to 5 files; 8 MB each and 15 MB total.</small></div>
+<div class="full"><label><input type="checkbox" name="consent" value="yes" required> I agree that Kount Kustom may contact me about this enquiry and review my attachments.</label></div>
+<div class="full"><button class="btn btn-gold" type="submit">Send Enquiry & Attachments →</button></div>
 </form></div></section>
 
 <section class="audit"><div class="container audit-grid"><div><div class="eyebrow">KOUNT KUSTOM</div><h2>Your security deserves more than <span>a recording.</span></h2><p>Design it to detect, respond and verify.</p><a class="btn btn-gold" href="security-audit.html">Book Preventive Security Audit →</a></div><div class="audit-points"><div class="audit-point">Preventive Security</div><div class="audit-point">Security Architecture</div><div class="audit-point">EDGE Response</div><div class="audit-point">System Integration</div></div></div></section>
 </main>
-<footer class="footer"><div class="container footer-grid"><div class="footer-brand"><span class="kk-logo-embedded" role="img" aria-label="Kount Kustom logo"></span><h3>KOUNT KUSTOM</h3><p>Preventive Security | Security Architecture | ELV Consultancy</p></div><div><h4>Explore</h4><a href="preventive-security.html">Preventive Security</a><a href="solutions.html">Solutions</a><a href="edge-box.html">EDGE Box</a><a href="security-audit.html">Security Audit</a></div><div><h4>Business</h4><a href="industries.html">Industries</a><a href="system-integrators.html">System Integrators</a><a href="case-studies.html">Case Studies</a><a href="knowledge-centre.html">Knowledge Centre</a></div><div><h4>Contact</h4><p>Preventive Security consultation</p><a href="#contact-form">Send Enquiry →</a></div></div><div class="container copyright">© Kount Kustom. Preventive Security is the focus.</div></footer>
+<footer class="footer"><div class="container footer-grid"><div class="footer-brand"><img src="assets/kount-kustom-logo.png" alt="Kount Kustom logo"><h3>KOUNT KUSTOM</h3><p>Preventive Security | Security Architecture | ELV Consultancy</p></div><div><h4>Explore</h4><a href="preventive-security.html">Preventive Security</a><a href="solutions.html">Security Solutions</a><a href="elv-solutions.html">ELV Solutions</a><a href="edge-box.html">EDGE Box</a><a href="security-audit.html">Security Audit</a></div><div><h4>Business</h4><a href="industries.html">Industries</a><a href="system-integrators.html">System Integrators</a><a href="case-studies.html">Case Studies</a><a href="knowledge-centre.html">Knowledge Centre</a></div><div><h4>Contact</h4><p>Preventive Security consultation</p><a href="#contact-form">Send Enquiry →</a></div></div><div class="container copyright">© Kount Kustom. Preventive Security is the focus.</div></footer>
 <script src="script.js"></script></body></html>
