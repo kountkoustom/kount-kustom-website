@@ -47,3 +47,14 @@ body.preventive-watermark::after{
     opacity:.10;
   }
 }
+
+
+/* Kount Kustom visual reference strip */
+.kk-photo-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:1180px;margin:18px auto 22px;padding:0 18px}
+.kk-photo-tile{height:132px;border-radius:12px;overflow:hidden;position:relative;background-size:cover;background-position:center;box-shadow:0 8px 22px rgba(8,45,114,.12);border:1px solid rgba(8,45,114,.10)}
+.kk-photo-tile:after{content:attr(data-caption);position:absolute;left:0;right:0;bottom:0;padding:9px 12px;background:linear-gradient(transparent,rgba(3,20,52,.86));color:#fff;font:800 11px Inter,Arial,sans-serif;letter-spacing:.35px}
+.kk-photo-tile.warehouse{background-image:url('assets/kk-warehouse-reference.webp')}
+.kk-photo-tile.cctv{background-image:url('assets/kk-cctv-reference.webp')}
+.kk-photo-tile.fire{background-image:url('assets/kk-fire-reference.webp')}
+.kk-photo-tile.control{background-image:url('assets/kk-control-reference.webp')}
+@media(max-width:650px){.kk-photo-strip{grid-template-columns:1fr 1fr}.kk-photo-tile{height:105px}.kk-photo-tile:last-child{display:none}}
